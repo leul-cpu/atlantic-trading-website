@@ -1,0 +1,46 @@
+{
+  "id": "square-umbrella",
+  "date_published": "2026-12-09",
+  "category": "umbrellas",
+  "name_en": "Heavy-Duty Square Cantilever Patio Umbrella & Outdoor Bar Set",
+  "name_am": "ትልቅ አራት ማዕዘን የውጪ ጃንጥላ (Cantilever Patio Umbrella) እና የባር ጠረጴዛ ከወንበሮቹ ጋር",
+  "tag_en": "New",
+  "tag_am": "አዲስ",
+  "description_en": "Upgrade your outdoor space with our heavy-duty square cantilever (offset) patio umbrellas and matching woven rattan bar set. Designed for both commercial and residential use, these pieces offer maximum shade, durability, and modern style.",
+  "description_am": "ለካፌዎች፣ ለሬስቶራንቶች፣ ለሆቴሎች እንዲሁም ለመኖሪያ ቤት ግቢና ሰገነት (Rooftop) ግርማ ሞገስን የሚያላብስ ዘመናዊ ትልቅ የውጪ ጃንጥላ እና የዊከር (Rattan) ባር ሴት።",
+  "features_en": [
+    "Large Square Cantilever Umbrella: Features an offset side-pole design that maximizes usable shade area without a center pole getting in the way. Built with a heavy-duty frame, 8-rib canopy support, crank lift/tilt mechanism, and a sturdy cross base (available in burgundy/maroon and beige/khaki, with or without built-in solar LED lights).",
+    "Woven Wicker Bar Set: Includes a tall rectangular rattan bar table with a sleek dark tempered glass top and 4 matching bar stools with built-in footrests.",
+    "Weather-Resistant & Versatile: Built to withstand sun and outdoor conditions—ideal for cafes, restaurants, hotels, gardens, rooftops, poolside areas, and home patios."
+  ],
+  "features_am": [
+    "ትልቅ አራት ማዕዘን ጃንጥላ (Cantilever Umbrella): እግሩ ከጎን ስለሆነ ከስሩ ያለውን ቦታ በሙሉ ያለምንም መጨናነቅ ለመጠቀም ያስችላል። ጠንካራ የብረት መዋቅር፣ በቀላሉ መክፈቻና መዝጊያ እጀታ (Crank) እና ጠንካራ መቆሚያ (Cross base) ያለው (በወይን ጠጅ እና በካኪ ቀለም፤ በመብራት ወይም ያለ መብራት ይገኛል)።",
+    "የዊከር ባር ጠረጴዛ እና ወንበሮች (Bar Table & Stools): ከላይ ጥቁር ቴምፐርድ መስታወት ያለው ረጅም የባር ጠረጴዛ እና እግር ማሳረፊያ ያላቸው 4 ተመሳሳይ ዘመናዊ ወንበሮችን ያካትታል።",
+    "ፀሐይና ዝናብን የሚቋቋም: ለውጪ አገልግሎት ተብሎ በጥራት የተሰራ በመሆኑ ለካፌዎች፣ ለመናፈሻዎች፣ ለመዋኛ ገንዳ ዳርቻ እና ለግቢ እጅግ ተስማሚ ነው።"
+  ],
+  "price_type": "tiered",
+  "price_display_en": "85,000",
+  "price_tiers": [
+    {
+      "size": "ዣንጥላ ብቻ (ያለ መብራት)",
+      "price": 85000
+    },
+    {
+      "size": "ዣንጥላ ብቻ (በሶላር መብራት / With Light):",
+      "price": 95000
+    },
+    {
+      "size": "የባር ጠረጴዛ እና 4 ወንበሮች (Bar Set)",
+      "price": 110000
+    }
+  ],
+  "negotiable": true,
+  "images": [
+    {
+      "image": "assets/products/photo_2026-12-09_23-18-05.jpg"
+    },
+    {
+      "image": "assets/products/photo_2026-12-09_23-18-36.jpg"
+    }
+  ]
+}
