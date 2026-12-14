@@ -21,6 +21,7 @@
     ],
     "price_type": "tiered",
     "price_display_en": "85,000",
+    "price_display_am": "85,000",
     "price_tiers": [
       {
         "size": "ዣንጥላ ብቻ (ያለ መብራት)",
@@ -29,10 +30,6 @@
       {
         "size": "ዣንጥላ ብቻ (በሶላር መብራት / With Light):",
         "price": 95000
-      },
-      {
-        "size": "የባር ጠረጴዛ እና 4 ወንበሮች (Bar Set)",
-        "price": 110000
       }
     ],
     "negotiable": true,
@@ -41,7 +38,7 @@
         "image": "assets/products/photo_2026-12-09_23-18-05.jpg"
       },
       {
-        "image": "assets/products/photo_2026-12-09_23-18-36.jpg"
+        "image": "assets/products/photo_2026-12-14_12-28-14.jpg"
       }
     ],
     "image_thumb": "assets/products/photo_2026-12-09_23-18-05-thumb.webp",
