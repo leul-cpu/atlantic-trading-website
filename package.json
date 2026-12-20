@@ -4,9 +4,16 @@
   "description": "Fast product catalog site for Atlantic Trading PLC in Addis Ababa, Ethiopia",
   "scripts": {
     "build": "node build.js",
-    "optimize-images": "python optimize_images.py"
+    "build:offline": "node build.js --offline",
+    "optimize-product-images": "python scripts/optimize-product-images.py",
+    "optimize-images": "python optimize_images.py",
+    "stage": "bash scripts/stage-site.sh _site"
   },
-  "keywords": ["catalog", "ethiopia", "ecommerce"],
+  "keywords": [
+    "catalog",
+    "ethiopia",
+    "ecommerce"
+  ],
   "author": "Atlantic Trading PLC",
   "license": "ISC"
 }
