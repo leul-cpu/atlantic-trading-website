@@ -6,6 +6,7 @@
     <title>Atlantic Trading — Admin</title>
     <!-- Prevent search engines indexing the admin panel -->
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
     <style>
       /* ── Mobile overrides for Decap CMS ── */
       @media (max-width: 768px) {
@@ -98,7 +99,13 @@
     </style>
   </head>
   <body>
-    <!-- Decap CMS (maintained open-source fork of Netlify CMS) -->
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <!-- Decap CMS (maintained open-source fork of Netlify CMS).
+         Pinned to an exact version with an integrity hash: this page holds a GitHub
+         login that can write to the repository, so it must never run code that
+         changed without review. To upgrade, change the version and recompute the
+         hash (see README, "Upgrading the CMS"). -->
+    <script src="https://unpkg.com/decap-cms@3.20.0/dist/decap-cms.js"
+      integrity="sha384-HwuwUUFG7xQ+KVx/w3JXTR0f8lFB70dK+z1dLpZcbwrE2d8r6b18AxDgX4iuUl12"
+      crossorigin="anonymous"></script>
   </body>
 </html>

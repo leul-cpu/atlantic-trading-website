@@ -3,14 +3,45 @@
 // Optimized for mobile networks in Ethiopia (3G / slow 4G, high latency)
 // ──────────────────────────────────────
 
+// Google Analytics (moved here from an inline <script> so the page can use a
+// strict Content-Security-Policy; gtag.js itself is still loaded async in <head>).
+window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag("js", new Date());
+gtag("config", "G-444L7J5J4L");
+
 let products = [];
-let categories = [];
-let currentLang = localStorage.getItem("atlantic_lang") || "am";
+let currentLang = "am";
+try { currentLang = localStorage.getItem("atlantic_lang") || "am"; } catch (e) {}
 let currentCategory = "all";
 let searchQuery = "";
 let searchDebounceTimer = null;
 
-const CACHE_KEY = "atlantic_catalog_v3";
+// Old versions stored the whole catalog in localStorage; it is no longer used.
+try { localStorage.removeItem("atlantic_catalog_v3"); } catch (e) {}
+
+// Escape text before it is placed inside innerHTML / HTML attributes.
+function escapeHtml(value) {
+  return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[ch]);
+}
+
+// Only allow normal web links (blocks javascript:, data: etc.).
+function safeHttpUrl(value) {
+  try {
+    const url = new URL(String(value || "").trim(), document.baseURI);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+  } catch (e) {
+    return "";
+  }
+}
+
+// Telegram usernames are letters, digits and underscores only.
+function telegramLinks(domain) {
+  const clean = String(domain || "").replace(/[^A-Za-z0-9_]/g, "");
+  return { scheme: `tg://resolve?domain=${clean}`, https: `https://t.me/${clean}` };
+}
 
 const dictionary = {
   en: {
@@ -140,7 +171,7 @@ function tryEscapeInAppBrowser() {
           <span style="font-size: 0.75rem; font-weight: normal; opacity: 0.85;">Copy link</span>
         </button>
         
-        <button onclick="this.closest('#iab-overlay').remove()" style="margin-top: 1.2rem; background: none; border: none; color: #ef4444; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center;">
+        <button id="iab-stay-btn" style="margin-top: 1.2rem; background: none; border: none; color: #ef4444; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center;">
           <span>በዚህ ይቆዩ</span>
           <span style="font-size: 0.75rem; font-weight: normal; opacity: 0.85; margin-top: 1px;">Stay here</span>
         </button>
@@ -154,6 +185,9 @@ function tryEscapeInAppBrowser() {
       </style>
     `;
     document.body.appendChild(overlay);
+
+    const stayBtn = overlay.querySelector("#iab-stay-btn");
+    if (stayBtn) stayBtn.addEventListener("click", () => overlay.remove());
 
     const copyBtn = overlay.querySelector("#iab-copy-btn");
     if (copyBtn) {
@@ -205,19 +239,54 @@ function openTelegramLink(tgSchemeUrl, httpsFallbackUrl) {
 document.addEventListener("DOMContentLoaded", () => {
   tryEscapeInAppBrowser();
   initScrollAnimations();
+  initEventHandlers();
   window.addEventListener("scroll", handleScroll, { passive: true });
   initApp();
 });
 
-async function initApp() {
-  // Immediately remove any legacy load-more buttons
-  const staleBtn = document.getElementById("loadMoreContainer");
-  if (staleBtn) staleBtn.remove();
-  document.querySelectorAll(".load-more-container, .load-more-btn").forEach(el => el.remove());
+// One set of delegated listeners instead of inline onclick="" attributes
+// (inline handlers would be blocked by the Content-Security-Policy).
+function initEventHandlers() {
+  document.addEventListener("click", e => {
+    const target = e.target.closest("[data-tg], [data-action], [data-cat], .product-card[data-id]");
+    if (!target) return;
 
-  // 1. Read pre-rendered initial data embedded in HTML
+    if (target.hasAttribute("data-tg")) {
+      e.preventDefault();
+      const links = telegramLinks(target.getAttribute("data-tg"));
+      openTelegramLink(links.scheme, links.https);
+    } else if (target.hasAttribute("data-action")) {
+      const action = target.getAttribute("data-action");
+      if (action === "toggle-lang") toggleLanguage();
+      else if (action === "close-pdp") closePDP();
+      else if (action === "reset-filters") resetFilters();
+    } else if (target.hasAttribute("data-cat")) {
+      selectCategory(target.getAttribute("data-cat"));
+    } else {
+      openPDP(target.getAttribute("data-id"));
+    }
+  });
+
+  // Keyboard support for the div-based "buttons" (product and category cards).
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const card = e.target.closest(".product-card[data-id], .category-card[data-cat]");
+    if (!card || card !== e.target) return;
+    e.preventDefault();
+    card.click();
+  });
+
+  const searchInput = document.getElementById("searchInput");
+  if (searchInput) searchInput.addEventListener("input", handleSearch);
+}
+
+async function initApp() {
+  // 1. The catalog is embedded in the page at build time, so products are
+  //    available instantly without another download.
   const initialScript = document.getElementById("initial-products-data");
+  let embeddedVersion = "";
   if (initialScript) {
+    embeddedVersion = initialScript.getAttribute("data-version") || "";
     try {
       const initialBatch = JSON.parse(initialScript.textContent);
       if (Array.isArray(initialBatch) && initialBatch.length > 0) {
@@ -228,49 +297,24 @@ async function initApp() {
     }
   }
 
-  // 2. Read cached full dataset from localStorage for instant offline / repeat visits
-  try {
-    const cachedData = localStorage.getItem(CACHE_KEY);
-    if (cachedData) {
-      const parsed = JSON.parse(cachedData);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        products = parsed;
-      }
-    }
-  } catch (e) {}
-
-  // 3. Apply persisted language preference
+  // 2. Apply persisted language preference
   applyLanguage(currentLang, false);
 
-  // 4. Stale-while-revalidate: Fetch fresh products.min.json silently in the background
-  fetchCatalogWithRetry("products.min.json", 3)
-    .then(freshProducts => {
+  // 3. If this page came from an old cache, a tiny version check tells us;
+  //    only then is the full catalog downloaded again.
+  try {
+    const res = await fetch("catalog-version.json", { cache: "no-store" });
+    const latest = res.ok ? (await res.json()).v : "";
+    if (!products.length || (latest && latest !== embeddedVersion)) {
+      const freshProducts = await fetchCatalogWithRetry("products.min.json", 3);
       if (Array.isArray(freshProducts) && freshProducts.length > 0) {
-        const isChanged = JSON.stringify(freshProducts) !== JSON.stringify(products);
         products = freshProducts;
-        try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify(freshProducts));
-        } catch (e) {}
-
-        // If user has filtered or searched, or loaded more, re-render with fresh data
-        if (currentCategory !== "all" || searchQuery || isChanged) {
-          renderProducts();
-        }
+        renderProducts();
       }
-    })
-    .catch(err => {
-      console.warn("Could not refresh products in background:", err);
-    });
-
-  // 5. Fetch categories if needed
-  fetch("categories.json")
-    .then(res => res.ok ? res.json() : [])
-    .then(cats => {
-      if (Array.isArray(cats) && cats.length > 0) {
-        categories = [{ id: "all", name_en: "All Products", name_am: "ሁሉም ምርቶች" }, ...cats];
-      }
-    })
-    .catch(() => {});
+    }
+  } catch (err) {
+    console.warn("Could not check for catalog updates:", err);
+  }
 }
 
 // Robust fetch with timeout and exponential backoff retry
@@ -407,7 +451,7 @@ function renderProducts() {
       <div class="empty-state" style="grid-column: 1 / -1; text-align: center; padding: 3rem 1rem;">
         <div class="empty-icon" style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔍</div>
         <p style="color: var(--text-muted); font-size: 1rem;">${dictionary[currentLang]["no-results"]}</p>
-        <button onclick="resetFilters()" class="filter-tab active" style="margin-top: 1rem; padding: 0.6rem 1.5rem;">
+        <button data-action="reset-filters" class="filter-tab active" style="margin-top: 1rem; padding: 0.6rem 1.5rem;">
           ${currentLang === "en" ? "Show all products" : "ሁሉም ምርቶች ይታዩ"}
         </button>
       </div>
@@ -422,13 +466,7 @@ function renderProducts() {
     card.className = "product-card";
     card.tabIndex = 0;
     card.setAttribute("role", "button");
-    card.onclick = () => openPDP(prod.id);
-    card.onkeydown = (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openPDP(prod.id);
-      }
-    };
+    card.dataset.id = prod.id; // clicks are handled in initEventHandlers()
 
     const nameEn = prod.name_en || "";
     const nameAm = prod.name_am || prod.name_en || "";
@@ -448,18 +486,18 @@ function renderProducts() {
     const negStatusLabel = isNegotiable ? dictionary[currentLang]["pdp-negotiable"] : dictionary[currentLang]["pdp-fixed"];
     const negStatusColor = isNegotiable ? "#10b981" : "#94a3b8";
 
-    const thumbImg = prod.image_thumb || prod.image || "assets/logo.webp";
+    const thumbImg = prod.image_thumb || "assets/logo.webp";
 
     card.innerHTML = `
       <div class="product-card-image-wrap">
-        ${tag ? `<div class="product-ribbon" data-en="${tagEn}" data-am="${tagAm}">${tag}</div>` : ""}
-        <img src="${thumbImg}" alt="${name}" class="product-card-img" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async" width="280" height="280">
+        ${tag ? `<div class="product-ribbon" data-en="${escapeHtml(tagEn)}" data-am="${escapeHtml(tagAm)}">${escapeHtml(tag)}</div>` : ""}
+        <img src="${escapeHtml(thumbImg)}" alt="${escapeHtml(name)}" class="product-card-img" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async" width="280" height="280">
         <div class="product-card-overlay">
           <div class="product-card-details">
-            <h3 class="product-card-title" data-en="${nameEn}" data-am="${nameAm}">${name}</h3>
+            <h3 class="product-card-title" data-en="${escapeHtml(nameEn)}" data-am="${escapeHtml(nameAm)}">${escapeHtml(name)}</h3>
             <div class="product-card-footer">
-              <span class="product-card-price">${priceLabel}${priceText}</span>
-              <span class="product-card-neg" style="color: ${negStatusColor};">${negStatusLabel}</span>
+              <span class="product-card-price">${escapeHtml(priceLabel + priceText)}</span>
+              <span class="product-card-neg" style="color: ${negStatusColor};">${escapeHtml(negStatusLabel)}</span>
             </div>
           </div>
         </div>
@@ -485,10 +523,10 @@ function openPDP(productId) {
   gallery.innerHTML = "";
   dotsEl.innerHTML = "";
 
-  const rawImages = prod.images && prod.images.length ? prod.images : [];
-  const imgSrcs = rawImages.length
-    ? rawImages.map(img => typeof img === "object" ? img.image : img).filter(Boolean)
-    : [prod.image_full || prod.image_thumb || prod.image].filter(Boolean);
+  // "gallery" is built by build.js and points at the optimized -full.webp copies.
+  const imgSrcs = (Array.isArray(prod.gallery) && prod.gallery.length
+    ? prod.gallery
+    : [prod.image_full || prod.image_thumb]).filter(Boolean);
 
   const altText = currentLang === "en" ? prod.name_en : prod.name_am;
 
@@ -543,8 +581,14 @@ function openPDP(productId) {
     });
   };
 
-  document.getElementById("pdpTagContainer").innerHTML = prod.tag_en
-    ? `<span class="hero-badge-ribbon">${currentLang === "en" ? prod.tag_en : prod.tag_am}</span>` : "";
+  const tagContainer = document.getElementById("pdpTagContainer");
+  tagContainer.textContent = "";
+  if (prod.tag_en) {
+    const ribbon = document.createElement("span");
+    ribbon.className = "hero-badge-ribbon";
+    ribbon.textContent = currentLang === "en" ? prod.tag_en : (prod.tag_am || prod.tag_en);
+    tagContainer.appendChild(ribbon);
+  }
   document.getElementById("pdpTitle").textContent = currentLang === "en" ? prod.name_en : prod.name_am;
 
   const fallbackPrice = currentLang === "en" ? "Contact for price" : "ያግኙን";
@@ -563,9 +607,10 @@ function openPDP(productId) {
 
   const tiktokContainer = document.getElementById("pdpTiktokContainer");
   const tiktokBtn = document.getElementById("pdpTiktokBtn");
-  if (prod.tiktok_review && prod.tiktok_review.trim() !== "") {
+  const tiktokUrl = safeHttpUrl(prod.tiktok_review);
+  if (tiktokUrl) {
     tiktokContainer.style.display = "block";
-    tiktokBtn.href = prod.tiktok_review;
+    tiktokBtn.href = tiktokUrl;
   } else {
     tiktokContainer.style.display = "none";
     tiktokBtn.href = "#";
@@ -589,7 +634,8 @@ function openPDP(productId) {
     tiersBody.innerHTML = "";
     prod.price_tiers.forEach(tier => {
       const row = document.createElement("tr");
-      row.innerHTML = `<td><strong>${tier.size}</strong></td><td>${tier.price.toLocaleString()} ETB</td>`;
+      const price = typeof tier.price === "number" ? tier.price.toLocaleString() : tier.price;
+      row.innerHTML = `<td><strong>${escapeHtml(tier.size)}</strong></td><td>${escapeHtml(price)} ETB</td>`;
       tiersBody.appendChild(row);
     });
   } else {
