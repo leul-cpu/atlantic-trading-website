@@ -1693,11 +1693,11 @@
     "description_am": "ምቹና ንፁህ የክንድ ወንበር ለካፌዎች፣ ምግብ ቤቶች፣ የአትክልት ስፍራ እና ለቤት ተስማሚ።",
     "price_type": "flat",
     "tag_am": "ተፈላጊ",
-    "image_thumb": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTj4caEP-Z8BPJtPJEUKhB2uunidpQcxjcQf0TvpCDSsSZVvjYP",
-    "image_full": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTj4caEP-Z8BPJtPJEUKhB2uunidpQcxjcQf0TvpCDSsSZVvjYP",
+    "image_thumb": "assets/products/arm-chair-remote-bd7591e4-thumb.webp",
+    "image_full": "assets/products/arm-chair-remote-bd7591e4-full.webp",
     "images": [
       {
-        "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTj4caEP-Z8BPJtPJEUKhB2uunidpQcxjcQf0TvpCDSsSZVvjYP"
+        "image": "assets/products/arm-chair-remote-bd7591e4.jpg"
       },
       {
         "image": "assets/products/photo_2026-08-14_10-59-49.jpg"
@@ -1712,7 +1712,7 @@
     "price_display_am": "5,700 ብር",
     "negotiable": true,
     "gallery": [
-      "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTj4caEP-Z8BPJtPJEUKhB2uunidpQcxjcQf0TvpCDSsSZVvjYP",
+      "assets/products/arm-chair-remote-bd7591e4-full.webp",
       "assets/products/photo_2026-08-14_10-59-49-full.webp"
     ]
   },
@@ -1737,11 +1737,11 @@
     "description_am": "ከክንድ ወንበሩ ጋር ተመሳሳይ ጥራትና ምቾት ያለው፣ ያለ ክንድ በተመጣጣኝ ዋጋ።",
     "price_type": "flat",
     "tag_am": "አዲስ",
-    "image_thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiPL-lCCOa9M1xXioa7CqqIunCXNPEHcpRiqWuNeZvtMS7_HHv",
-    "image_full": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiPL-lCCOa9M1xXioa7CqqIunCXNPEHcpRiqWuNeZvtMS7_HHv",
+    "image_thumb": "assets/products/armless-chair-remote-63a40220-thumb.webp",
+    "image_full": "assets/products/armless-chair-remote-63a40220-full.webp",
     "images": [
       {
-        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiPL-lCCOa9M1xXioa7CqqIunCXNPEHcpRiqWuNeZvtMS7_HHv"
+        "image": "assets/products/armless-chair-remote-63a40220.jpg"
       },
       {
         "image": "assets/products/armless-chair-thumb.webp"
@@ -1756,7 +1756,7 @@
     "price_display_am": "5,200 ብር",
     "negotiable": true,
     "gallery": [
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiPL-lCCOa9M1xXioa7CqqIunCXNPEHcpRiqWuNeZvtMS7_HHv",
+      "assets/products/armless-chair-remote-63a40220-full.webp",
       "assets/products/armless-chair-full.webp"
     ]
   },
@@ -1821,11 +1821,11 @@
     "description_am": "የመስታወት ላይ ገጽታ ያለው ንፁህ ጠረጴዛ፣ ለብቻው ይሸጣል።",
     "price_type": "flat",
     "tag_am": "አዲስ",
-    "image_thumb": "https://images.auctionet.com/thumbs/large_item_4520783_87ed7ba9de.jpg",
-    "image_full": "https://images.auctionet.com/thumbs/large_item_4520783_87ed7ba9de.jpg",
+    "image_thumb": "assets/products/standalone-glass-table-remote-07389b44-thumb.webp",
+    "image_full": "assets/products/standalone-glass-table-remote-07389b44-full.webp",
     "images": [
       {
-        "image": "https://images.auctionet.com/thumbs/large_item_4520783_87ed7ba9de.jpg"
+        "image": "assets/products/standalone-glass-table-remote-07389b44.jpg"
       }
     ],
     "id": "standalone-glass-table",
@@ -1837,7 +1837,7 @@
     "price_display_am": "15,000 ብር",
     "negotiable": true,
     "gallery": [
-      "https://images.auctionet.com/thumbs/large_item_4520783_87ed7ba9de.jpg"
+      "assets/products/standalone-glass-table-remote-07389b44-full.webp"
     ]
   },
   {
@@ -1901,11 +1901,11 @@
     "description_am": "ሙሉ የውጪ መቀመጫ ስብስብ — 4 ወንበር ከመስታወት ጠረጴዛ ጋር። ለካፌ፣ ምግብ ቤትና የአትክልት ስፍራ ተስማሚ።",
     "price_type": "flat",
     "tag_am": "ተፈላጊ",
-    "image_thumb": "https://m.media-amazon.com/images/I/41AaCnvwNRL._AC_UF894,1000_QL80_.jpg",
-    "image_full": "https://m.media-amazon.com/images/I/41AaCnvwNRL._AC_UF894,1000_QL80_.jpg",
+    "image_thumb": "assets/products/table-set-glass-remote-c61cbe23-thumb.webp",
+    "image_full": "assets/products/table-set-glass-remote-c61cbe23-full.webp",
     "images": [
       {
-        "image": "https://m.media-amazon.com/images/I/41AaCnvwNRL._AC_UF894,1000_QL80_.jpg"
+        "image": "assets/products/table-set-glass-remote-c61cbe23.jpg"
       },
       {
         "image": "assets/products/table-set-glass-thumb.webp"
@@ -1920,7 +1920,7 @@
     "price_display_am": "60,000 ብር",
     "negotiable": true,
     "gallery": [
-      "https://m.media-amazon.com/images/I/41AaCnvwNRL._AC_UF894,1000_QL80_.jpg",
+      "assets/products/table-set-glass-remote-c61cbe23-full.webp",
       "assets/products/table-set-glass-full.webp"
     ]
   },
@@ -2026,11 +2026,11 @@
     "description_am": "ከመደበኛው የበለጠ ጠንካራ የሆነ ልዩ ዱካ፣ ለካፌዎች ተወዳጅ።",
     "price_type": "flat",
     "tag_am": "ልዩ ምርት",
-    "image_thumb": "https://tradewarehouse.co.uk/cdn/shop/files/tdOdaa18184b04aa7_1024x.jpg?v=1719423043",
-    "image_full": "https://tradewarehouse.co.uk/cdn/shop/files/tdOdaa18184b04aa7_1024x.jpg?v=1719423043",
+    "image_thumb": "assets/products/unique-duka-remote-10090af9-thumb.webp",
+    "image_full": "assets/products/unique-duka-remote-10090af9-full.webp",
     "images": [
       {
-        "image": "https://tradewarehouse.co.uk/cdn/shop/files/tdOdaa18184b04aa7_1024x.jpg?v=1719423043"
+        "image": "assets/products/unique-duka-remote-10090af9.jpg"
       }
     ],
     "id": "unique-duka",
@@ -2042,7 +2042,7 @@
     "price_display_am": "3,900 ብር",
     "negotiable": true,
     "gallery": [
-      "https://tradewarehouse.co.uk/cdn/shop/files/tdOdaa18184b04aa7_1024x.jpg?v=1719423043"
+      "assets/products/unique-duka-remote-10090af9-full.webp"
     ]
   },
   {
@@ -2151,11 +2151,11 @@
     "description_am": "ጠረጴዛ ላይ የሚተከል ድርብ ጥላ — ለካፌ፣ ምግብ ቤትና የአትክልት ስፍራ ተስማሚ። መቆሚያ ለብቻ ይሸጣል (+1,500 ብር)።",
     "price_type": "tiered",
     "tag_am": "አዲስ",
-    "image_thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTblReIZw_yzORBIl1XZ_UwE4b-uq8_ClPnB1cPYZihBg&s=10",
-    "image_full": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTblReIZw_yzORBIl1XZ_UwE4b-uq8_ClPnB1cPYZihBg&s=10",
+    "image_thumb": "assets/products/double-layer-shade-remote-41f22429-thumb.webp",
+    "image_full": "assets/products/double-layer-shade-remote-41f22429-full.webp",
     "images": [
       {
-        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTblReIZw_yzORBIl1XZ_UwE4b-uq8_ClPnB1cPYZihBg&s=10"
+        "image": "assets/products/double-layer-shade-remote-41f22429.jpg"
       }
     ],
     "price_tiers": [
@@ -2177,7 +2177,7 @@
     "price_display_am": "ከ 7,000 ብር ጀምሮ (+1,500 መቆምያ)",
     "negotiable": true,
     "gallery": [
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTblReIZw_yzORBIl1XZ_UwE4b-uq8_ClPnB1cPYZihBg&s=10"
+      "assets/products/double-layer-shade-remote-41f22429-full.webp"
     ]
   },
   {
@@ -2201,11 +2201,11 @@
     "description_am": "ማብራት ያለው ትንሽ የእጅ ጥላ፣ ለክረምት ምሽት ተስማሚ። በተለያዩ ቀለማት ለወንድ እና ለሴት ልጆች ይገኛል።",
     "price_type": "flat",
     "tag_am": "አዲስ",
-    "image_thumb": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQHmLbDmwoTX4f2PprCfdVPbzc8-ftZLDNlyIhZY0DhpoF3UCxG",
-    "image_full": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQHmLbDmwoTX4f2PprCfdVPbzc8-ftZLDNlyIhZY0DhpoF3UCxG",
+    "image_thumb": "assets/products/handheld-light-umbrella-remote-dcba64ad-thumb.webp",
+    "image_full": "assets/products/handheld-light-umbrella-remote-dcba64ad-full.webp",
     "images": [
       {
-        "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQHmLbDmwoTX4f2PprCfdVPbzc8-ftZLDNlyIhZY0DhpoF3UCxG"
+        "image": "assets/products/handheld-light-umbrella-remote-dcba64ad.jpg"
       },
       {
         "image": "assets/products/handheld-light-umbrella-full.webp"
@@ -2220,7 +2220,7 @@
     "price_display_am": "1,900 ብር",
     "negotiable": true,
     "gallery": [
-      "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQHmLbDmwoTX4f2PprCfdVPbzc8-ftZLDNlyIhZY0DhpoF3UCxG",
+      "assets/products/handheld-light-umbrella-remote-dcba64ad-full.webp",
       "assets/products/handheld-light-umbrella-full.webp"
     ]
   },
@@ -2355,11 +2355,11 @@
     "description_am": "ቀላል የሆነ፣ በማይፈለግበት ጊዜ አጥፍቶ ማስቀመት የሚቻል ድንኳን። ጠንካራና ለማከማቸት ምቹ።",
     "price_type": "flat",
     "tag_am": "አዲስ",
-    "image_thumb": "https://m.media-amazon.com/images/I/51vfmBzEI4L._AC_UF350,350_QL80_.jpg",
-    "image_full": "https://m.media-amazon.com/images/I/51vfmBzEI4L._AC_UF350,350_QL80_.jpg",
+    "image_thumb": "assets/products/folding-tent-remote-6951226c-thumb.webp",
+    "image_full": "assets/products/folding-tent-remote-6951226c-full.webp",
     "images": [
       {
-        "image": "https://m.media-amazon.com/images/I/51vfmBzEI4L._AC_UF350,350_QL80_.jpg"
+        "image": "assets/products/folding-tent-remote-6951226c.jpg"
       }
     ],
     "id": "folding-tent",
@@ -2372,7 +2372,7 @@
     "price_display_am": "49,000 ብር",
     "negotiable": true,
     "gallery": [
-      "https://m.media-amazon.com/images/I/51vfmBzEI4L._AC_UF350,350_QL80_.jpg"
+      "assets/products/folding-tent-remote-6951226c-full.webp"
     ]
   },
   {
@@ -2453,7 +2453,7 @@
         "image": "assets/products/hollyday-chair-embedded-ba7dc8c3.jpg"
       },
       {
-        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvLL5KvYnn4wa-H2OFII-etFzAfLvEOHpSk6cxQBHFCQ&s"
+        "image": "assets/products/hollyday-chair-remote-03093b59.jpg"
       }
     ],
     "id": "hollyday-chair",
@@ -2466,7 +2466,7 @@
     "negotiable": true,
     "gallery": [
       "assets/products/hollyday-chair-embedded-ba7dc8c3-full.webp",
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvLL5KvYnn4wa-H2OFII-etFzAfLvEOHpSk6cxQBHFCQ&s"
+      "assets/products/hollyday-chair-remote-03093b59-full.webp"
     ]
   },
   {
